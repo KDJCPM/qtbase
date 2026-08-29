@@ -26,21 +26,36 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: ubuntu-20.04
+          - name: ubuntu-20.04-shared
             os:   ubuntu-20.04
             # NOTE: system libmd4c is not detected
             deps:  libgl-dev libglu-dev 'libxcb*-dev' libx11-xcb-dev libxkbcommon-x11-dev libpcre2-dev libz-dev libfreetype6-dev libpng-dev libjpeg-dev libsqlite3-dev libharfbuzz-dev libb2-dev libdouble-conversion-dev libmd4c-dev
             tools: ninja-build ccache
             install_cmd: sudo apt-get -y install
-            configure_flags: -xcb -system-sqlite -system-pcre -system-zlib -system-freetype -system-libpng -system-libjpeg -system-harfbuzz -system-libb2 -system-doubleconversion -system-libmd4c
-          - name: ubuntu-18.04
+            configure_flags: -xcb -system-sqlite -system-pcre -system-zlib -system-freetype -system-libpng -system-libjpeg -system-harfbuzz -system-libb2 -system-doubleconversion -system-libmd4c -shared
+          - name: ubuntu-20.04-static
+            os:   ubuntu-20.04
+            # NOTE: system libmd4c is not detected
+            deps:  libgl-dev libglu-dev 'libxcb*-dev' libx11-xcb-dev libxkbcommon-x11-dev libpcre2-dev libz-dev libfreetype6-dev libpng-dev libjpeg-dev libsqlite3-dev libharfbuzz-dev libb2-dev libdouble-conversion-dev libmd4c-dev
+            tools: ninja-build ccache
+            install_cmd: sudo apt-get -y install
+            configure_flags: -xcb -system-sqlite -system-pcre -system-zlib -system-freetype -system-libpng -system-libjpeg -system-harfbuzz -system-libb2 -system-doubleconversion -system-libmd4c -static
+          - name: ubuntu-18.04-shared
             os:   ubuntu-18.04
             # NOTE: system libb2 is not detected because version < 0.98.1 lacks pkg-config module
             # NOTE: system libharfbuzz is not detected because system has old version
             deps:  libgl-dev libglu-dev 'libxcb*-dev' libx11-xcb-dev libxkbcommon-x11-dev libpcre2-dev libz-dev libfreetype6-dev libpng-dev libjpeg-dev libsqlite3-dev libharfbuzz-dev libb2-dev libdouble-conversion-dev
             tools: ninja-build ccache gcc-10
             install_cmd: sudo apt-get -y install
-            configure_flags: -xcb -system-sqlite -system-pcre -system-zlib -system-freetype -system-libpng -system-libjpeg -system-harfbuzz -system-libb2 -system-doubleconversion
+            configure_flags: -xcb -system-sqlite -system-pcre -system-zlib -system-freetype -system-libpng -system-libjpeg -system-harfbuzz -system-libb2 -system-doubleconversion -shared
+          - name: ubuntu-18.04-static
+            os:   ubuntu-18.04
+            # NOTE: system libb2 is not detected because version < 0.98.1 lacks pkg-config module
+            # NOTE: system libharfbuzz is not detected because system has old version
+            deps:  libgl-dev libglu-dev 'libxcb*-dev' libx11-xcb-dev libxkbcommon-x11-dev libpcre2-dev libz-dev libfreetype6-dev libpng-dev libjpeg-dev libsqlite3-dev libharfbuzz-dev libb2-dev libdouble-conversion-dev
+            tools: ninja-build ccache gcc-10
+            install_cmd: sudo apt-get -y install
+            configure_flags: -xcb -system-sqlite -system-pcre -system-zlib -system-freetype -system-libpng -system-libjpeg -system-harfbuzz -system-libb2 -system-doubleconversion -static
           - name: macos-10.15
             os:   macos-10.15
             deps:  jpeg sqlite libpng pcre2 harfbuzz freetype libb2 double-conversion
